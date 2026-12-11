@@ -2,6 +2,7 @@
  * tmpname.c
  * Original Author:	G. Haley
  */
+/* Modified by tkchia so that tmpnam and _tmpnam_r also honour $TMPDIR. */
 /*
 FUNCTION
 <<tmpnam>>, <<tempnam>>---name for a temporary file
@@ -140,8 +141,9 @@ _DEFUN(_tmpnam_r, (p, s),
        struct _reent *p _AND
        char *s)
 {
+  _CONST char *dir;
   char *result;
-  int pid;
+  int rnd;
 
   if (s == NULL)
     {
@@ -153,9 +155,20 @@ _DEFUN(_tmpnam_r, (p, s),
     {
       result = s;
     }
-  pid = _getpid_r (p);
+  rnd = _getpid_r (p) ^ (int) (_POINTER_INT) p;
 
-  if (worker (p, result, P_tmpdir, "t", pid, &p->_inc))
+  dir = getenv ("TMPDIR");
+  if (dir == NULL)
+    dir = P_tmpdir;
+  /* TODO: under MS-DOS, it may be necessary to remove trailing slashes
+     and backslashes from the $TMPDIR path, if the path has these.  To
+     correctly achieve this, it is necessary to consult the DOS DBCS
+     lead table, as done in libgloss/ia16/ . */
+
+  if (strlen (dir) + 1 + (4 * sizeof (int)) + 2 + 1 >= L_tmpnam)
+    return NULL;
+
+  if (worker (p, result, dir, "t", rnd, &p->_inc))
     {
       p->_inc++;
       return result;
