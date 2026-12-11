@@ -323,7 +323,7 @@ elks-isatty.o: $(srcroot)/newlib/libc/posix/_isatty.c
 	$(CC) $(CFLAGS_FOR_TARGET) -Os -c $(CFLAGS) -D_COMPILING_NEWLIB $< \
 	  -o $@
 
-$(ELKS_CRT0) : elks-crt0.S
+$(ELKS_CRT0) : elks-crt0.S elks-syscalls.h
 	$(CC) $(CFLAGS_FOR_TARGET) \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
@@ -335,37 +335,54 @@ $(ELKS_SYS_OBJS) : elks-syscalls.c elks-syscalls.h
 $(ELKS_BSP) : $(ELKS_SYS_OBJS) $(ELKS_LIB_OBJS)
 	$(AR) rcs $@ $+
 
-$(DOS_TINY_CRT0) : dos-models-crt0.S
+$(DOS_TINY_CRT0) : dos-models-crt0.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DTINY -USMALL -UMEDIUM -UTSR -UDOSX \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
-$(DOS_SMALL_CRT0) : dos-models-crt0.S
+$(DOS_SMALL_CRT0) : dos-models-crt0.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -UTINY -DSMALL -UMEDIUM -UTSR -UDOSX \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
-$(DOS_MEDIUM_CRT0) : dos-models-crt0.S
+$(DOS_MEDIUM_CRT0) : dos-models-crt0.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -UTINY -USMALL -DMEDIUM -UTSR -UDOSX \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
-$(DOS_TSR_TINY_CRT0) : dos-models-crt0.S
+$(DOS_TSR_TINY_CRT0) : dos-models-crt0.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DTINY -USMALL -UMEDIUM -DTSR -UDOSX \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
-$(DOSX_SMALL_CRT0) : dos-models-crt0.S
+$(DOSX_SMALL_CRT0) : dos-models-crt0.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -UTINY -DSMALL -UTSR -DDOSX \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
+dos-dbcs-strcspn.o: dos-dbcs-strcspn.c dbcs.h
+dos-realpath.o: dos-realpath.c dbcs.h dosx.h
+dos-statr.o: dos-statr.c dbcs.h
+dos-uname.o: dos-uname.c hw.h
+dx-dbcs-weaks.o: dx-dbcs-weaks.c dbcs.h dosx.h
+
+an-printf.o: an-printf.S call-cvt.h
+an-scanf.o: an-scanf.S call-cvt.h
 dos-chdir.o: dos-chdir.S call-cvt.h
 dos-closer.o: dos-closer.S call-cvt.h
-dos-getcwd.o: dos-getcwd.S call-cvt.h
+dos-dbcs.o: dos-dbcs.S call-cvt.h
+dos-dbcs-weaks.o: dos-dbcs-weaks.S call-cvt.h
+dos-dup.o: dos-dup.S call-cvt.h
+dos-dup2.o: dos-dup2.S call-cvt.h
+dos-getpid.o: dos-getpid.S call-cvt.h
 dos-isattyr.o: dos-isattyr.S call-cvt.h
 dos-lseekr.o: dos-lseekr.S call-cvt.h
 dos-mkdir.o: dos-mkdir.S call-cvt.h
+dos-msmmabort.o: dos-msmmabort.S call-cvt.h
+dos-near-data-segment.o: dos-near-data-segment.S call-cvt.h
 dos-readr.o: dos-readr.S call-cvt.h
 dos-renamer.o: dos-renamer.S call-cvt.h
 dos-rmdir.o: dos-rmdir.S call-cvt.h
+dos-uname-impl.o: dos-uname-impl.S call-cvt.h hw.h
 dos-unlinkr.o: dos-unlinkr.S call-cvt.h
 dos-writer.o: dos-writer.S call-cvt.h
+dx-dpmi16.o: dx-dpmi16.S call-cvt.h
+dx-tb.o: dx-tb.S call-cvt.h
 
 # (!) dos-timesr.S uses the division operator.
 dos-timesr.o: override CFLAGS += -Wa,--divide
@@ -450,95 +467,95 @@ i-%printfr.o: i-stdio.S
 $(GPRINTF_BSP): $(GPRINTF_OBJS)
 	$(AR) rcs $@ $+
 
-g-printf.o: g-stdio.S
+g-printf.o: g-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH= -DT=printf -DA=printf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
-g-%printf.o: g-stdio.S
+g-%printf.o: g-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH=$* -DT=printf -DA=printf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
-g-printfr.o: g-stdio.S
+g-printfr.o: g-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH=_ -DT=printf_r -DA=printf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
-g-%printfr.o: g-stdio.S
+g-%printfr.o: g-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH=_$* -DT=printf_r -DA=printf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
 $(TPRINTF_BSP): $(TPRINTF_OBJS)
 	$(AR) rcs $@ $+
 
-t-printf.o: t-stdio.S
+t-printf.o: t-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH= -DT=printf -DA=printf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
-t-%printf.o: t-stdio.S
+t-%printf.o: t-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH=$* -DT=printf -DA=printf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
-t-printfr.o: t-stdio.S
+t-printfr.o: t-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH=_ -DT=printf_r -DA=printf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
-t-%printfr.o: t-stdio.S
+t-%printfr.o: t-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH=_$* -DT=printf_r -DA=printf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
 $(ISCANF_BSP): $(ISCANF_OBJS)
 	$(AR) rcs $@ $+
 
-i-scanf.o: i-stdio.S
+i-scanf.o: i-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH= -DT=scanf -DA=scanf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
-i-%scanf.o: i-stdio.S
+i-%scanf.o: i-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH=$* -DT=scanf -DA=scanf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
-i-scanfr.o: i-stdio.S
+i-scanfr.o: i-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH=_ -DT=scanf_r -DA=scanf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
-i-%scanfr.o: i-stdio.S
+i-%scanfr.o: i-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH=_$* -DT=scanf_r -DA=scanf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
 $(GSCANF_BSP): $(GSCANF_OBJS)
 	$(AR) rcs $@ $+
 
-g-scanf.o: g-stdio.S
+g-scanf.o: g-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH= -DT=scanf -DA=scanf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
-g-%scanf.o: g-stdio.S
+g-%scanf.o: g-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH=$* -DT=scanf -DA=scanf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
-g-scanfr.o: g-stdio.S
+g-scanfr.o: g-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH=_ -DT=scanf_r -DA=scanf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
-g-%scanfr.o: g-stdio.S
+g-%scanfr.o: g-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH=_$* -DT=scanf_r -DA=scanf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
 $(TSCANF_BSP): $(TSCANF_OBJS)
 	$(AR) rcs $@ $+
 
-t-scanf.o: t-stdio.S
+t-scanf.o: t-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH= -DT=scanf -DA=scanf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
-t-%scanf.o: t-stdio.S
+t-%scanf.o: t-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH=$* -DT=scanf -DA=scanf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
-t-scanfr.o: t-stdio.S
+t-scanfr.o: t-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH=_ -DT=scanf_r -DA=scanf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
-t-%scanfr.o: t-stdio.S
+t-%scanfr.o: t-stdio.S call-cvt.h
 	$(CC) $(CFLAGS_FOR_TARGET) -DH=_$* -DT=scanf_r -DA=scanf \
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
