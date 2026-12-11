@@ -356,6 +356,8 @@ $(DOSX_SMALL_CRT0) : dos-models-crt0.S call-cvt.h
 	  $(ASFLAGS_FOR_TARGET) $(ASFLAGS) -c $(CFLAGS) $< -o $@
 
 dos-dbcs-strcspn.o: dos-dbcs-strcspn.c dbcs.h
+dos-fstatr.o: dos-fstatr.c dos-fd.h
+dos-openr.o: dos-openr.c dos-fd.h
 dos-realpath.o: dos-realpath.c dbcs.h dosx.h
 dos-statr.o: dos-statr.c dbcs.h
 dos-uname.o: dos-uname.c hw.h

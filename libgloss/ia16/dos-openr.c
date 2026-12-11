@@ -1,7 +1,7 @@
 /* dos-openr.c basic open file for DOS
  *
  * Copyright (c) 2018 Bart Oldeman
- * Copyright (c) 2019--2022 TK Chia
+ * Copyright (c) 2019--2026 TK Chia
  *
  * The authors hereby grant permission to use, copy, modify, distribute,
  * and license this software and its documentation for any purpose, provided
@@ -19,6 +19,7 @@
 #include <errno.h>
 #include <reent.h>
 #include <_syslist.h>
+#include "dos-fd.h"
 
 #ifndef FP_SEG
 #define FP_SEG(x) \
@@ -69,21 +70,6 @@ static int dos_creat (struct _reent *reent, const char *pathname,
 		"=r"(carry), "=a"(ret) :
 	        "Rah"((char)0x3c), "Rcl"(attr), "d"(pathname),
 		"Rds"(FP_SEG(pathname)) : "cc");
-  if (carry)
-    {
-      reent->_errno = ret;
-      return carry;
-    }
-  return ret;
-}
-
-static int
-dos_truncate_fd (struct _reent *reent, int fd)
-{
-  int ret, carry;
-  asm volatile ("int $0x21; sbb %0, %0" :
-		"=r" (carry), "=a" (ret) :
-		"Rah" ((char)0x40), "b" (fd), "c" (0u) : "cc");
   if (carry)
     {
       reent->_errno = ret;
