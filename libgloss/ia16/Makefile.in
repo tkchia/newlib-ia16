@@ -61,7 +61,7 @@ ELKS_CRT0	= elks-crt0.o
 DOS_COMMON_OBJS = dos-access.o dos-chdir.o dos-chmod.o dos-closer.o \
 		  dos-cvt-file-time.o dos-dbcs.o dos-dbcs-strcspn.o \
 		  dos-dup.o dos-dup2.o dos-environ.o dos-argv.o \
-		  dos-fstatr.o dos-getcwd.o \
+		  dos-fstatr.o dos-ftruncate.o dos-getcwd.o \
 		  dos-getcwd-impl.o dos-gettimeofdayr.o dos-heaplen.o \
 		  dos-isattyr.o dos-lseekr.o dos-mkdir.o dos-mkdirr.o \
 		  dos-near-data-segment.o dos-openr.o dos-psp.o \
