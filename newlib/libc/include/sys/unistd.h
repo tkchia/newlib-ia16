@@ -246,6 +246,11 @@ int     _EXFUN(_execve, (const char *__path, char * const __argv[], char * const
 #if !defined(__INSIDE_CYGWIN__)
 int     _EXFUN(ftruncate, (int __fd, off_t __length));
 int     _EXFUN(truncate, (const char *, off_t __length));
+#ifdef __ia16__
+/* Quick hack: older versions of newlib-ia16 do not define ftruncate (, ),
+ * so this macro provides a way to check for its existence.  */
+#define _HAVE_FTRUNCATE
+#endif
 #endif
 #endif
 
