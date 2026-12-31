@@ -2677,7 +2677,15 @@ host_makefile_frag_path=$host_makefile_frag
 
 
 
+  ac_cv_renoir_ca_5="$srcdir"
 
+
+
+
+
+    ac_cv_renoir_ca_5="$ac_cv_renoir_ca_5 $srcdir"/'../..'
+
+    ac_cv_renoir_ca_5="$ac_cv_renoir_ca_5 $srcdir"/'../../.github'
 
 
   # Extract the first word of "file", so it can be a program name with args.
@@ -2891,10 +2899,8 @@ done
   ax_renoir_s=$?
   for ax_renoir_f in "$srcdir"/* "$srcdir"/.??* \
 		      \
-				     "$srcdir"/../../* \
-				     "$srcdir"/../../.??* \
-				     "$srcdir"/../../.github/* \
-				     "$srcdir"/../../.github/.??*; do
+				     "$srcdir"/'../..'/* "$srcdir"/'../..'/.??* \
+				     "$srcdir"/'../../.github'/* "$srcdir"/'../../.github'/.??*; do
     ax_renoir_b="${ax_renoir_f##*/}"
     ax_renoir_h="$(LC_ALL=C \
 		   $AWK -v _RENOIR_HASH_NAME="$ax_renoir_b" \
@@ -2928,8 +2934,8 @@ done
 	;;
     esac
   done
-  if test 0 -lt "$ax_renoir_s" -o 138 -lt 131; then
-      as_fn_error $? "too many unexpected files in $srcdir" "$LINENO" 5
+  if test 0 -lt "$ax_renoir_s" -o 140 -lt 140; then
+      as_fn_error $? "too many unexpected files in $ac_cv_renoir_ca_5" "$LINENO" 5
   fi
   ac_cv_renoir_ca_3_4=$( \
     echo "(($ac_cv_renoir_ca_1_2 - ($ax_renoir_s) * 16188129) \
@@ -3097,6 +3103,7 @@ if test -z "${am__fastdepCC_TRUE}" && test -z "${am__fastdepCC_FALSE}"; then
   as_fn_error $? "conditional \"am__fastdepCC\" was never defined.
 Usually this means the macro was only invoked conditionally." "$LINENO" 5
 fi
+
 
 
 : "${CONFIG_STATUS=./config.status}"

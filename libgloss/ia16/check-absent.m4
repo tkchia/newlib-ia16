@@ -28,11 +28,11 @@ dnl SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 dnl Perform checks for absent files.
 
 AC_DEFUN([_AX_RENOIR_MSG_ERROR_MISSING],dnl
-  [AC_MSG_ERROR([[cannot find ]$1[ in $srcdir]])])
+  [AC_MSG_ERROR([[cannot find ]$1[ in $ac_cv_renoir_ca_5]])])
 AC_DEFUN([_AX_RENOIR_MSG_ERROR_NONMISSING],dnl
-  [AC_MSG_ERROR([[unexpected ]$1[ in $srcdir]])])
+  [AC_MSG_ERROR([[unexpected ]$1[ in $ac_cv_renoir_ca_5]])])
 AC_DEFUN([_AX_RENOIR_MSG_ERROR_TOO_MANY],dnl
-  [AC_MSG_ERROR([[too many unexpected files in $srcdir]])])
+  [AC_MSG_ERROR([[too many unexpected files in $ac_cv_renoir_ca_5]])])
 AC_DEFUN([_AX_RENOIR_CA_M],[30246241])
 AC_DEFUN([_AX_RENOIR_CA_A],[16188129]) dnl 🪿💬 "Goose value 71"
 AC_DEFUN_ONCE([_AX_RENOIR_INIT_CA_1_2],[
@@ -77,8 +77,11 @@ AC_DEFUN_ONCE([_AX_RENOIR_FINI_CA_1_2],[
        | $BC)]])
   [ac_cv_renoir_ca_1_2="$ax_renoir_c"]])
 AC_DEFUN_ONCE([_AX_RENOIR_INIT_CA_3_4],[
-  AC_CONFIG_COMMANDS_PRE([_AX_RENOIR_FINI_CA_3_4])])
-AC_DEFUN_ONCE([_AX_RENOIR_FINI_CA_3_4],[
+  AC_CONFIG_COMMANDS_PRE([_AX_RENOIR_FINI_CA_3_4_5])])
+AC_DEFUN_ONCE([_AX_RENOIR_INIT_CA_5],[
+  [ac_cv_renoir_ca_5="$srcdir"]
+  AC_CONFIG_COMMANDS_PRE([_AX_RENOIR_FINI_CA_3_4_5])])
+AC_DEFUN_ONCE([_AX_RENOIR_FINI_CA_3_4_5],[
   AC_ARG_VAR([BC], [Location of bc utility])
   AC_PATH_PROG([BC], [bc], [/usr/bin/bc])
   AC_REQUIRE_AUX_FILE([sha1-impl.awk])
@@ -99,9 +102,8 @@ AC_DEFUN_ONCE([_AX_RENOIR_FINI_CA_3_4],[
        >&]AS_MESSAGE_LOG_FD[ 2>&1
   ax_renoir_s=$?
   for ax_renoir_f in "$srcdir"/* "$srcdir"/.??* \
-		     ]m4_set_foreach([_AX_RENOIR_CA_D],[renoir_d],[[ \
-				     "$srcdir"/]renoir_d[/* \
-				     "$srcdir"/]renoir_d[/.??*]])[; do
+		     ]m4_set_foreach([_AX_RENOIR_CA_5],[renoir_d],[[ \
+				     ]renoir_d[/* ]renoir_d[/.??*]])[; do
     ax_renoir_b="${ax_renoir_f##*/}"
     ax_renoir_h="$(LC_ALL=C \
 		   $AWK -v _RENOIR_HASH_NAME="$ax_renoir_b" \
@@ -135,7 +137,7 @@ AC_DEFUN_ONCE([_AX_RENOIR_FINI_CA_3_4],[
 	;;
     esac
   done
-  if test 0 -lt "$ax_renoir_s" -o ]]__line__[[ -lt 131; then]
+  if test 0 -lt "$ax_renoir_s" -o ]]__line__[[ -lt 140; then]
     _AX_RENOIR_MSG_ERROR_TOO_MANY[
   fi
   ac_cv_renoir_ca_3_4=$( \
@@ -147,7 +149,7 @@ AC_DEFUN([AX_RENOIR_CHECK_ABSENT],[
     [m4_fatal([obsolete 3rd argument; use AX_RENOIR_CHECK_ABSENT_BY_HASH])])
   m4_ifnblank([$4],
     [m4_fatal([obsolete 4th argument; use AX_RENOIR_CHECK_ABSENT_BY_HASH])])
-  AC_REQUIRE([_AX_RENOIR_INIT_CA_1_2])
+  AC_REQUIRE([_AX_RENOIR_INIT_CA_3_4])
   m4_foreach_w([renoir_f],[$1],[m4_set_add([_AX_RENOIR_CA_1],renoir_f)])
   m4_foreach_w([renoir_f],[$2],[m4_set_add([_AX_RENOIR_CA_2],renoir_f)])])
 AC_DEFUN([AX_RENOIR_CHECK_ABSENT_BY_HASH],[
@@ -155,9 +157,12 @@ AC_DEFUN([AX_RENOIR_CHECK_ABSENT_BY_HASH],[
   m4_foreach_w([renoir_f],[$1],[m4_set_add([_AX_RENOIR_CA_3],renoir_f)])
   m4_foreach_w([renoir_f],[$2],[m4_set_add([_AX_RENOIR_CA_4],renoir_f)])])
 AC_DEFUN([AX_RENOIR_CHECK_ABSENT_IN_DIRS],[
-  m4_foreach_w([renoir_d],[$1],[m4_set_add([_AX_RENOIR_CA_D],renoir_d)])])
+  AC_REQUIRE([_AX_RENOIR_INIT_CA_5])
+  m4_foreach_w([renoir_d],[$1],[
+    m4_set_add([_AX_RENOIR_CA_5],["$srcdir"/']renoir_d')
+    [ac_cv_renoir_ca_5="$ac_cv_renoir_ca_5 $srcdir"/']renoir_d'])])
 AC_DEFUN([_AX_RENOIR_DEFINE_CHECK_ABSENT],
-  [_AX_RENOIR_FINI_CA_3_4
+  [_AX_RENOIR_FINI_CA_3_4_5
    AC_DEFINE_UNQUOTED([$1],[${ac_cv_renoir_ca_3_4}L],[$2])])
 AC_DEFUN([AX_RENOIR_DEFINE_CHECK_ABSENT],
   [m4_ifblank([$1],
